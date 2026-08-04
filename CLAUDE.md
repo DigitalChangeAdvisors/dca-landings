@@ -218,13 +218,8 @@ Cambiar el selector en el script según el destino del formulario de conversión
 
 - **Dev (monorepo):** `DCA-ReturnAI/dca-presencia-digital-dev` — carpeta `landings/`
 - **Producción:** `DCA-ReturnAI/dca-landings` — GitHub Pages activo: `https://digitalchangeadvisors.github.io/dca-landings/`
-- **Deploy canónico** (ejecutar desde `Presencia Digital DCA/`):
-  ```bash
-  git subtree split --prefix=landings -b deploy-tmp-landings && \
-  GIT_ASKPASS=/tmp/git_askpass.sh GIT_TERMINAL_PROMPT=0 \
-  git -c credential.helper= push production-landings deploy-tmp-landings:main --force && \
-  git branch -D deploy-tmp-landings
-  ```
+- **Deploy canónico:** `./deploy.sh landings` desde la raíz del monorepo. Ver "Hardening de Deploy y Dominio" en `../CLAUDE.md` (Reglas 1 y 5) — **nunca** `git subtree split` + `push --force` a mano.
+- ⚠️ **Corrección (2026-08-04):** este archivo documentaba hasta hoy el comando `subtree split`/`push --force` manual de abajo como "deploy canónico" — quedó obsoleto (nombres de org viejos, script `git_askpass.sh` inexistente) y, más grave, **saltaba la limpieza de documentación interna** que sí aplica `deploy.sh`. Seguirlo tal cual habría vuelto a publicar `landings/CLAUDE.md` en producción — exactamente el incidente que se cerró ese mismo día (ver `../CLAUDE.md`, Regla 5). No reintroducir el comando manual.
 - ⚠️ NUNCA usar `git push production-landings main` directo — sube el directorio padre completo y rompe GitHub Pages.
 
 ## Estado del Proyecto
@@ -482,7 +477,6 @@ El archivo usa tres mecanismos combinados (`<meta http-equiv="refresh">`, `<link
 cd "/Users/cesarlozano/Documents/Presencia Digital DCA"
 git add landings/ai-return-test-landing.html
 git commit -m "landing/art: [descripción del cambio]"
-git subtree split --prefix=landings -b deploy-tmp-landings
-GIT_ASKPASS=/tmp/git_askpass_landings.sh GIT_TERMINAL_PROMPT=0 git -c credential.helper= push production-landings deploy-tmp-landings:main --force
-git branch -D deploy-tmp-landings
+./deploy.sh landings
 ```
+(Ver nota de corrección 2026-08-04 en "Repositorio de Despliegue" arriba — no usar `subtree split`/`push --force` manual.)
