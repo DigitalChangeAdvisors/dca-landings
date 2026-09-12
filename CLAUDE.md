@@ -63,36 +63,8 @@ Toda landing page de DCA debe tener exactamente **3 CTAs** que apunten a la mism
 | ARA — Teatro de Entrenamiento | `ara/teatro-de-entrenamiento/index.html` | Arquetipo 05 | ✅ Producida |
 | ARA — Amenaza de Tormenta | `ara/amenaza-de-tormenta/index.html` | Arquetipo 06 | ✅ Producida |
 | ARA — Tormenta Perfecta | `ara/tormenta-perfecta/index.html` | Arquetipo 07 | ✅ Producida |
-| Estudio de Fuga de Productividad · Colombia 2026 | `estudio-fuga-colombia/index.html` | Captación cupo hasta 100 empresas — tráfico frío LinkedIn/gremial, cierre de campo 16 oct 2026 | ✅ Producida (2026-09-12) — ver sección propia abajo |
 
-## Decisiones Canónicas — Landing "Estudio de Fuga de Productividad de la IA · Colombia 2026" (2026-09-12)
-
-> Página autocontenida de captación en frío, brief original altamente prescriptivo: sin nombrar el modelo propietario, un solo CTA en toda la página, paleta y tipografía exactas del brand book. Fine-tuning completo ejecutado en sesión de análisis BE + UI/UX (auditoría de triple lente, luego iteración fina bloque por bloque). Desplegada a `dca-landings` el 2026-09-12.
-
-### Desviaciones deliberadas de las convenciones generales de landings — no son regresiones
-Esta página se aparta a propósito de varias reglas de esta misma sección de arriba, porque su brief original y su función (pieza de campaña aislada para tráfico 100% frío, no un producto de la escalera de valor) son distintos de las 10 landings ARA/ART/Novela:
-
-| Convención general | Esta landing | Por qué |
-|---|---|---|
-| 3 CTAs (header + hero + cierre) | **1 solo CTA** en toda la página | Brief original explícito: "la landing no informa, convierte" llevado al extremo — cero puntos de fuga de decisión |
-| Platino Tech `#f3f3f3` | `#dfe3e1` | Paleta específica del brief original de esta pieza, no corregida al canónico del resto del sitio — decisión de marca deliberada para esta campaña |
-| Contenedor de texto máx. 720px | 680px | Calibrado al layout de una sola columna sin sidebar de esta página |
-| Botón CTA min-height 52px | 48px | Página de una sola columna, botón centrado — mismo criterio de escala general del brief |
-| Script UTM → Tally/TidyCal | Script UTM propio → `/umbral` (placeholder) | El CTA no lleva a un formulario externo (Tally/TidyCal) sino a `/umbral`, un paso de calificación interno de 5 preguntas que hoy no existe como página construida — ver bloqueo de lanzamiento abajo |
-| Nav completa / 3 CTAs de header | Sin nav — solo contenido de una columna | Página de campaña aislada, no parte de la navegación del sitio |
-
-### ⚠️ Bloqueo real antes de distribuir el enlace de esta landing (no bloquea el deploy del archivo)
-El único CTA de la página ("Participar ahora") apunta a `/umbral` — un paso de calificación de 5 preguntas / 3 minutos que hoy **no existe como página construida**. Solo existe como documento de gobernanza interna (`website/Umbral_Cinco_Preguntas_Estudio_Fuga_2026.md`, marcado "no circula fuera de la firma"). El archivo de la landing se desplegó igual porque nadie tiene el enlace todavía (no hay campaña activa apuntando a él) — **pero antes de compartir esta URL en LinkedIn, correo gremial o cualquier canal externo, `/umbral` debe existir y resolver 200**, o todo el tráfico de la campaña llega a un CTA roto. Este es exactamente el riesgo de credibilidad que el propio fine-tuning de la página (línea "El primer paso...") fue diseñado para prevenir del lado del copy — de nada sirve si el destino real no existe.
-
-### Cupo canónico — "hasta 100 empresas"
-Ver `CLAUDE.md` raíz, sección "Estudio de Fuga de Productividad de la IA · Colombia 2026 — cupo canónico (2026-09-12)", para el detalle completo de la decisión (reemplaza la cifra "40 empresas" usada en `website/blog.html`/`article-paper17.html` — sincronización pendiente ahí, fuera de alcance de esta landing).
-
-### Fine-tuning aplicado (resumen — detalle completo en la conversación que lo produjo)
-- H1 reescrito a voz DCA ("Tu empresa mide la adopción de la IA...") con quiebre en 4 líneas calibrado a lectura en F (no pirámide invertida — texto alineado a la izquierda, no centrado).
-- Cifra ancla "43 puntos porcentuales" (McKinsey, reutilizada de `article-paper10.html`, no inventada) en pastilla con filo teal + texto dorado, reubicada bajo el titular.
-- Bloque de beneficios reescrito con desunión de ganancias (unbundling), reordenado por relevancia personal, y cierre con marco de pérdida real (no ficticia).
-- CTA con doble declaración de expectativa (paso 1: umbral, 5 preguntas/3 min → paso 2: AI Return Test completo, 55 preguntas/<30 min) para prevenir la sensación de "engaño" que señaló el usuario — ver hallazgo de UX/BE en esta misma sesión.
-- Nota de cierre con fechas reales (16 oct / 3 nov / ene 2027) en teal (no terracota — reservado a alertas de severidad) con marco de ganancia en espejo del marco de pérdida del bloque de beneficios.
+> ⚠️ **Corrección (2026-09-12):** la landing "Estudio de Fuga de Productividad de la IA · Colombia 2026" se registró aquí por error el 2026-09-12 y se desplegó a `dca-landings` — su URL definitiva ya estaba establecida en el dominio principal (`https://digitalchangeadvisors.com/estudio-fuga/`), no en este repo. Movida a `website/estudio-fuga/index.html` el mismo día. Ver `website/CLAUDE.md`, Mapa de Páginas, para el registro correcto. No reintroducir esta landing aquí.
 
 ## Arquitectura de los 11 Bloques (ARA)
 
